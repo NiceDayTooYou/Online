@@ -11721,7 +11721,7 @@ function(e, t, n) {
     },
     t.init = function() {
         s.init();
-        var e = s.SNOWBALL_RADIUS || 1.2,
+        var e = 1,
         t = new u.SphereBufferGeometry(e, 36, 28),
         snowTex = M(),
         fogChunk = n(207).replace(/#define\sGLSLIFY\s./, ""),
@@ -11759,13 +11759,14 @@ function(e, t, n) {
     t.update = function(e) {
         s.update(e);
         var t = s.runners || [],
-        radius = s.SNOWBALL_RADIUS || 1.2;
+        baseRadius = s.SNOWBALL_RADIUS || .315;
         for (var i = 0; i < g.length; i++) {
             var runner = t[i],
             mesh = g[i];
             if (!runner || !mesh) continue;
+            var radius = runner.radius || baseRadius;
             mesh.visible = !!runner.visible,
-            mesh.visible && (mesh.position.set(runner.position.x, radius, runner.position.z), mesh.quaternion.set(runner.qx, runner.qy, runner.qz, runner.qw))
+            mesh.visible && (mesh.scale.set(radius, radius, radius), mesh.position.set(runner.position.x, radius, runner.position.z), mesh.quaternion.set(runner.qx, runner.qy, runner.qz, runner.qw))
         }
     };
     var c = t.container = null,
@@ -11971,6 +11972,7 @@ function(e, t, n) {
             r.side = 0,
             r.inTime = i / d * 2,
             r.visible = !1,
+            r.radius = C * (.94 + .12 * (i % 7) / 6),
             r.qx = 0,
             r.qy = 0,
             r.qz = 0,
@@ -11994,7 +11996,7 @@ function(e, t, n) {
             T.visible = reduced ? !0 : T.inTime < _,
             T.visible && !reduced && (T.position.add(m.copy(T.direction).multiplyScalar(h)), rollSnowball(T, h), Math.sqrt(T.position.x * T.position.x + T.position.z * T.position.z) > l && y(T)),
             i[b + 0] = T.position.x,
-            i[b + 1] = C,
+            i[b + 1] = T.radius || C,
             i[b + 2] = T.position.z,
             s[S + 0] = T.qx,
             s[S + 1] = T.qy,
@@ -12045,7 +12047,7 @@ function(e, t, n) {
         _ += e
     };
     t.container = null;
-    t.SNOWBALL_RADIUS = i.isMobile ? 1.55 : 1.05;
+    t.SNOWBALL_RADIUS = i.isMobile ? .42 : .315;
     var u = t.attributes = {};
     t.vertexAnimationBlendSides = [];
     var c = [],
@@ -12067,7 +12069,8 @@ function(e, t, n) {
         if (r < 1e-6) return;
         n /= r,
         i /= r;
-        var o = t / C * .5,
+        var radius = e.radius || C,
+        o = t / radius * .5,
         a = Math.sin(o),
         s = Math.cos(o),
         u = n * a,
@@ -12091,6 +12094,7 @@ function(e, t, n) {
         for (var t = 0; t < c.length; t++) c[t].visible && e.push({
             x: c[t].position.x,
             z: c[t].position.z,
+            radius: c[t].radius,
             qx: c[t].qx,
             qy: c[t].qy,
             qz: c[t].qz,
