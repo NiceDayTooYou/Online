@@ -5862,18 +5862,7 @@ function(e, t, n) {
     }
     e.exports = h;
     var v = h.prototype;
-    v.preInit = function() {
-        var e = this;
-        o.loader.add(r.cdnPath + "images/" + this.id + "/" + (i.isMobile ? "mobile_thumb.png": "desktop_home_thumb.png"), {
-            onLoad: function(t) {
-                a.add(t, i.isMobile ? 256 : 544, i.isMobile ? 256 : 306,
-                function(t) {
-                    // e.thumb = t,
-                    // e.imageContainerInner.appendChild(t)
-                })
-            }
-        })
-    },
+    v.preInit = function() {},
     v.init = function() {
         this.domRect = new d({
             refDom: this.dom
@@ -5904,25 +5893,7 @@ function(e, t, n) {
         s = e.length; a < s; a++) e[a].delayTotal = n
     },
     v.loadImage = function() {
-        if (!this.startedLoading) {
-            this.startedLoading = !0;
-            var e = this,
-            t = this.thumb;
-            o.loader.load(r.cdnPath + "images/" + this.id + "/" + "desktop_home.png", {
-                onLoad: function(n) {
-                    e.image = n,
-                    e.imageContainerInner.appendChild(n),
-                    e.inScreen ? (n.style.transition = "opacity 1s", setTimeout(function() {
-                        n.style.opacity = i.isMobile ? 0.5 : 1
-                    },
-                    50), setTimeout(function() {
-                        // t.parentNode.removeChild(t),
-                        // e.thumb = null
-                    },
-                    1e3)) : (n.style.opacity = i.isMobile ? 0.5 : 1, t.parentNode.removeChild(t), e.thumb = null)
-                }
-            })
-        }
+        this.startedLoading = !0
     },
     v.reset = function() {
         f.killTweensOf(this.tween),
