@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html class="no-js wf-loading is-en" lang="en">
+<html class="no-js wf-loading is-en" lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Li Yong</title>
     <link rel="icon" href="./assets/images/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Long+Cang&display=swap">
     <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/handwritten.css">
     <script>
         var ua = (navigator.userAgent || navigator.vendor || window.opera).toLowerCase();
         document.documentElement.className += /(iPad|iPhone|Android)/i.test(ua) ? ' is-mobile' : ' is-desktop';
         document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
-        if ((navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i))) {
-            window.location.href = "https://online.199681.xyz";
-        }
     </script>
     <script defer src="./js/TweenLite.js"></script>
     <script defer src="./js/three.r112.js"></script>
     <script defer src="./js/index.js"></script>
-    <!--统计-->
-    <script async defer data-website-id="9efec8f4-5a25-4abf-9ced-ed35b9f015ef" src="https://umami.is/"></script>
 </head>
 
 <body>
@@ -44,6 +44,21 @@
         </div>
         <div id="header-menu-btn"></div>
     </header>
+    <!-- 窄屏菜单：补回 JS/CSS 已依赖的节点，避免 ≤1280px 时空引用崩溃 -->
+    <div id="menu">
+        <canvas id="menu-canvas"></canvas>
+        <div id="menu-content">
+            <ul id="menu-menu" class="nav">
+                <li class="menu-menu-item">
+                    <a target="_blank" href="https://home.199681.xyz">Serendipity</a>
+                </li>
+                <li class="menu-menu-item">
+                    <a target="_blank" href="https://past.199681.xyz">个人页面</a>
+                </li>
+            </ul>
+            <div id="menu-lang-selector"></div>
+        </div>
+    </div>
     <!-- 画布 -->
     <canvas id="canvas"></canvas>
     <!-- 主体 -->
@@ -73,7 +88,7 @@
                             <div id="about-blog-context" class="sec-context flex-vertical">
                                 <div class="sec-context-inner is-right darker-bg" style="opacity: 0;">
                                     <h3 id="about-blog-title" class="about-sec-title font-header"></h3>
-                                    <h4 id="about-blog-subtitle" class="about-sec-subtitle font-header">有什么好听的歌可以分享给我</h4>
+                                    <h4 id="about-blog-subtitle" class="about-sec-subtitle font-header">人生如棋 落子无悔 顺其自然</h4>
                                     <div id="about-blog-desc" class="about-sec-desc">
                                         你好哇，我是Li Yong，一个白日梦想家，一个平凡普通的人...
                                         <br>
@@ -104,7 +119,7 @@
                         <div class="sec-context-inner">
                             <h3 id="featured-title" class="sec-title font-header split-line-up-effect">
                                 <div class="split-line" style="width: 400px; height: 103px;">
-                                    <div class="split-line-inner" style="transform: translate3d(0px, 105%, 0px);">顺其自然
+                                    <div class="split-line-inner" style="transform: translate3d(0px, 105%, 0px);">念头通达
                                     </div>
                                 </div><br>
                             </h3>
@@ -119,8 +134,9 @@
                                 <a class="featured-item-link" target="_blank"
                                     href="https://cmd.199681.xyz" data-has-parsed="true">
                                     <div class="featured-item-image"
-                                        style="border-radius: 25px; height: 505px; transform: translate(0px, 10vh) scale3d(1, 1.6, 1);background-image:url(./assets/images/myblog.png);background-size: cover;background-position: center; ">
-                                        <div class="featured-item-image-inner"></div>
+                                        style="border-radius: 25px; height: 505px; transform: translate(0px, 10vh) scale3d(1, 1.6, 1);">
+                                        <div class="featured-item-image-inner"
+                                            style="background-image:url(./assets/images/myblog.png);background-size:cover;background-position:center;background-repeat:no-repeat;"></div>
                                     </div>
                                     <div class="featured-item-context is-white-content" data-base-color="#00f"
                                         data-has-parsed="true"
@@ -144,8 +160,9 @@
                                 <a class="featured-item-link" target="_blank" href="https://code.199681.xyz"
                                     data-has-parsed="true">
                                     <div class="featured-item-image"
-                                        style="border-radius: 25px; height: 505px; transform: translate(0px, 10vh) scale3d(1, 1.6, 1);background-image:url(./assets/images/code.webp);background-size: cover;background-position: center;">
-                                        <div class="featured-item-image-inner"></div>
+                                        style="border-radius: 25px; height: 505px; transform: translate(0px, 10vh) scale3d(1, 1.6, 1);">
+                                        <div class="featured-item-image-inner"
+                                            style="background-image:url(./assets/images/code.webp);background-size:cover;background-position:center;background-repeat:no-repeat;"></div>
                                     </div>
                                     <div class="featured-item-context is-white-content" data-base-color="#00f"
                                         data-has-parsed="true"
@@ -169,8 +186,9 @@
                                 <a class="featured-item-link" target="_blank"
                                     href="https://moss.199681.xyz" data-has-parsed="true">
                                     <div class="featured-item-image"
-                                        style="border-radius: 25px; height: 505px; transform: translate(0px, 10vh) scale3d(1, 1.6, 1);background-image:url(./assets/images/myplog.png);background-size: cover;background-position: center;">
-                                        <div class="featured-item-image-inner"></div>
+                                        style="border-radius: 25px; height: 505px; transform: translate(0px, 10vh) scale3d(1, 1.6, 1);">
+                                        <div class="featured-item-image-inner"
+                                            style="background-image:url(./assets/images/myplog.png);background-size:cover;background-position:center;background-repeat:no-repeat;"></div>
                                     </div>
                                     <div class="featured-item-context is-white-content" data-base-color="#00f"
                                         data-has-parsed="true"
@@ -195,8 +213,9 @@
                                     href="https://past.199681.xyz"
                                     data-has-parsed="true">
                                     <div class="featured-item-image"
-                                        style="border-radius: 25px; height: 505px; transform: translate(0px, 10vh) scale3d(1, 1.6, 1);background-image:url(./assets/images/gh.png);background-size: cover;background-position: center;">
-                                        <div class="featured-item-image-inner"></div>
+                                        style="border-radius: 25px; height: 505px; transform: translate(0px, 10vh) scale3d(1, 1.6, 1);">
+                                        <div class="featured-item-image-inner"
+                                            style="background-image:url(./assets/images/gh.png);background-size:cover;background-position:center;background-repeat:no-repeat;"></div>
                                     </div>
                                     <div class="featured-item-context is-white-content" data-base-color="#00f"
                                         data-has-parsed="true"

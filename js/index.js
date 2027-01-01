@@ -669,7 +669,7 @@ function(e, t, n) {
             return ! 1
         };
         var e = t.inputTarget;
-        t.hasTouch ? (e.addEventListener("touchstart", M, !0), e.addEventListener("touchmove", P, !0), l.addEventListener("touchend", R, !0), e.addEventListener("mousedown", M, !0), e.addEventListener("mousemove", P, !0), l.addEventListener("mouseup", R, !0), e.addEventListener("mousewheel", T, !0), e.addEventListener("DOMMouseScroll", T, !0)) : f ? (e.addEventListener("mousedown", M, !0), e.addEventListener("mousemove", P, !0), l.addEventListener("mouseup", R, !0), e.addEventListener("mousewheel", T, !0), e.addEventListener("DOMMouseScroll", T, !0)) : (e.attachEvent("onmousedown", M), e.attachEvent("onmousemove", P), l.attachEvent("onmouseup", R), e.attachEvent("onmousewheel", T));
+        t.hasTouch ? (e.addEventListener("touchstart", M, !0), e.addEventListener("touchmove", P, !0), l.addEventListener("touchend", R, !0), e.addEventListener("mousedown", M, !0), e.addEventListener("mousemove", P, !0), l.addEventListener("mouseup", R, !0), bindWheel()) : f ? (e.addEventListener("mousedown", M, !0), e.addEventListener("mousemove", P, !0), l.addEventListener("mouseup", R, !0), bindWheel()) : (e.attachEvent("onmousedown", M), e.attachEvent("onmousemove", P), l.attachEvent("onmouseup", R), e.attachEvent("onmousewheel", T));
         t.onDowned.add(F, t, 1024),
         t.onMoved.add(z, t, 1024),
         t.onUped.add(E, t, 1024),
@@ -758,12 +758,25 @@ function(e, t, n) {
     w = -1,
     b = 0,
     S = t.elems;
+    function bindWheel() {
+        var n = t.inputTarget,
+        i = {
+            capture: !0,
+            passive: !1
+        };
+        "onwheel" in u ? n.addEventListener("wheel", T, i) : (n.addEventListener("mousewheel", T, i), n.addEventListener("DOMMouseScroll", T, i))
+    }
     function T(e) {
         var n = +new Date;
-        if (! (n - b < 35)) {
+        if (e = e || u.event, "wheel" === e.type && e.preventDefault && e.cancelable && e.preventDefault(), ! (n - b < 35)) {
             b = n;
-            var i, r = (e = e || u.event).wheelDelta;
-            r ? r /= 120 : r = -e.detail / 3,
+            var i, r;
+            if ("wheel" === e.type || null != e.deltaY && null == e.wheelDelta) {
+                var d = e.deltaY || 0;
+                1 === e.deltaMode ? d *= 16 : 2 === e.deltaMode && (d *= u.innerHeight || 800),
+                r = -d / 100
+            } else r = e.wheelDelta,
+            r ? r /= 120 : r = -e.detail / 3;
             r = s.clamp(r, -3, 3);
             for (var o = t.currentBubbleHistory,
             a = o.length; a--;)(i = o[a])[v + "wheel"] && i[v + "wheel"].call(i, r, e)
@@ -2010,20 +2023,20 @@ function(e, t, n) {
     s = n(8);
     t.init = x,
     t.resize = function(e, t) {
-        f || e <= 1280 && (x(), c.width = e, c.height = t, v = -1, d = i.distanceTo(e - p, t - g) + 1)
+        f || e <= 1280 && (x(), c && (c.width = e, c.height = t), v = -1, d = i.distanceTo(e - p, t - g) + 1)
     },
     t.update = function(e) {
         if (f) {
             var n = t.ratio;
             if (v !== n) {
-                u.style.visibility = n ? "visible": "hidden",
-                l.clearRect(0, 0, r.width, r.fullHeight),
+                u && u.style && (u.style.visibility = n ? "visible": "hidden"),
+                l && c && (l.clearRect(0, 0, r.width, r.fullHeight),
                 l.fillStyle = "#fff",
                 l.beginPath(),
                 l.arc(r.width - p, g, d * n, 0, 2 * Math.PI),
                 l.closePath(),
-                l.fill();
-                for (var o = 1 / (m.length - 1), a = 0, s = m.length; a < s; a++) m[a].opacity = i.cUnMix(.25 + .35 * a * o, .65 + .35 * a * o, n);
+                l.fill());
+                for (var o = m.length > 1 ? 1 / (m.length - 1) : 1, a = 0, s = m.length; a < s; a++) m[a] && (m[a].opacity = i.cUnMix(.25 + .35 * a * o, .65 + .35 * a * o, n));
                 v = n
             }
         }
@@ -2048,9 +2061,13 @@ function(e, t, n) {
         u = document.getElementById("menu"),
         document.getElementById("menu-content"),
         c = document.getElementById("menu-canvas");
-        // for (var e = u.querySelectorAll(".menu-menu-item"), t = 0, n = e.length; t < n; t++) m[t] = e[t].style;
-        m.push(document.getElementById("menu-lang-selector").style),
-        l = c.getContext("2d"),
+        m.length = 0;
+        if (u) {
+            for (var e = u.querySelectorAll(".menu-menu-item"), t = 0, n = e.length; t < n; t++) m[t] = e[t].style
+        }
+        var lang = document.getElementById("menu-lang-selector");
+        lang && lang.style && m.push(lang.style),
+        l = c && c.getContext ? c.getContext("2d") : null,
         a.onHideStarted.add(y),
         f = !0
     }
@@ -5845,18 +5862,7 @@ function(e, t, n) {
     }
     e.exports = h;
     var v = h.prototype;
-    v.preInit = function() {
-        var e = this;
-        o.loader.add(r.cdnPath + "images/" + this.id + "/" + (i.isMobile ? "mobile_thumb.png": "desktop_home_thumb.png"), {
-            onLoad: function(t) {
-                a.add(t, i.isMobile ? 256 : 544, i.isMobile ? 256 : 306,
-                function(t) {
-                    // e.thumb = t,
-                    // e.imageContainerInner.appendChild(t)
-                })
-            }
-        })
-    },
+    v.preInit = function() {},
     v.init = function() {
         this.domRect = new d({
             refDom: this.dom
@@ -5887,25 +5893,7 @@ function(e, t, n) {
         s = e.length; a < s; a++) e[a].delayTotal = n
     },
     v.loadImage = function() {
-        if (!this.startedLoading) {
-            this.startedLoading = !0;
-            var e = this,
-            t = this.thumb;
-            o.loader.load(r.cdnPath + "images/" + this.id + "/" + "desktop_home.png", {
-                onLoad: function(n) {
-                    e.image = n,
-                    e.imageContainerInner.appendChild(n),
-                    e.inScreen ? (n.style.transition = "opacity 1s", setTimeout(function() {
-                        n.style.opacity = i.isMobile ? 0.5 : 1
-                    },
-                    50), setTimeout(function() {
-                        // t.parentNode.removeChild(t),
-                        // e.thumb = null
-                    },
-                    1e3)) : (n.style.opacity = i.isMobile ? 0.5 : 1, t.parentNode.removeChild(t), e.thumb = null)
-                }
-            })
-        }
+        this.startedLoading = !0
     },
     v.reset = function() {
         f.killTweensOf(this.tween),
@@ -11700,96 +11688,92 @@ function(e, t, n) {
         v = e,
         (c = t.container = new u.Object3D).position.z = -2,
         s.preInit(e),
-        c.add(s.container),
-        _ = n(204).replace(/#define\sGLSLIFY\s./, ""),
-        w = n(205).replace(/#define\sGLSLIFY\s./, ""),
-        y = n(206).replace(/#define\sGLSLIFY\s./, ""),
-        b = n(207).replace(/#define\sGLSLIFY\s./, ""),
-        o.loader.add(r.assetPath + "images/animation.glb", {
-            type: "any",
-            weight: 1,
-            hasLoading: !0,
-            loadFunc: function(e, t, n) {
-                o.GLTFLoader.load(e,
-                function(e) { (l = e.scene.children[0].children[1]).add(e.scene.children[0].children[0]),
-                    l.animations = e.animations,
-                    t()
-                },
-                function(e) {
-                    e.lengthComputable && n.dispatch(e.loaded / e.total)
-                },
-                function(e) {
-                    console.log(e)
-                })
-            }
-        });
-        var a = r.assetPath + "images/" + (i.isMobile ? "low/": "high/");
-        d = o.loader.add(a + "cloth_pos.png").content,
-        f = o.loader.add(a + "cloth_norm.png").content,
-        o.loader.add(a + "cloth.json", {
-            onLoad: function(e) {
-                h = e
-            }
-        })
+        c.add(s.container)
     },
     t.init = function() {
         s.init();
-        var e = (m = new a({
-            image: d,
-            normalImage: f,
-            indices: new Uint16Array(h.indices),
-            data: h,
-            fps: 60,
-            instanceCount: s.INSTANCE_COUNT,
-            loop: !0
-        })).geometry,
-        t = new u.InstancedBufferGeometry;
-        if (t.setAttribute("position", e.attributes.position), t.setIndex(e.index), t.setAttribute("a_vaFramePixelIndexOffset", e.attributes.a_vaFramePixelIndexOffset), t.setAttribute("a_vaSubFramePixelIndexOffset", e.attributes.a_vaSubFramePixelIndexOffset), t.setAttribute("a_instancePosition", s.attributes.instancePositions), t.setAttribute("a_instanceRotation", s.attributes.instanceRotations), (p = new u.Mesh(t, m.overrideDefaultMaterial(new u.MeshStandardMaterial({
-            color: 16777215,
-            roughness: .4,
-            metalness: .15,
-            side: u.DoubleSide,
-            shadowSide: u.FrontSide
-        }), "standard"))).customDepthMaterial = m.overrideDefaultMaterial(new u.MeshDepthMaterial({}), "depth"), p.customDepthMaterial.depthPacking = u.RGBADepthPacking, p.material.vertexShader = _ + p.material.vertexShader, p.material.vertexShader = p.material.vertexShader.replace("#include <project_vertex>", w), p.material.vertexShader = p.material.vertexShader.replace("#include <defaultnormal_vertex>", y), p.material.vertexShader = p.material.vertexShader.replace("#include <fog_vertex>", b), p.customDepthMaterial.vertexShader = _ + p.customDepthMaterial.vertexShader, p.customDepthMaterial.vertexShader = p.customDepthMaterial.vertexShader.replace("#include <project_vertex>", w), p.customDepthMaterial.transparent = !0, p.customDepthMaterial.blending = u.NoBlending, p.frustumCulled = !1, p.receiveShadow = !0, p.castShadow = !0, p.needsRenderDepth = !0, p.needsRenderReflection = !0, c.add(p), e = l.geometry, t = u.BufferGeometry.prototype.copy.call(new u.InstancedBufferGeometry, e), l.geometry = t, t.setAttribute("a_instancePosition", s.attributes.instancePositions), t.setAttribute("a_instanceRotation", s.attributes.instanceRotations), t.animations = l.animations, t.bones = e.bones, t.skinIndices = e.skinIndices, t.skinWeights = e.skinWeights, l.material = new u.MeshStandardMaterial({
-            color: 394758,
-            roughness: .2,
-            metalness: .8,
-            skinning: !0,
-            shadowSide: u.FrontSide
-        }), l.material.type = "ShaderMaterial", l.material.uniforms = u.UniformsUtils.merge([u.ShaderLib.standard.uniforms]), l.material.vertexShader = u.ShaderChunk.meshphysical_vert, l.material.fragmentShader = u.ShaderChunk.meshphysical_frag, l.material.vertexShader = _ + l.material.vertexShader, l.material.vertexShader = l.material.vertexShader.replace("#include <project_vertex>", w), l.material.vertexShader = l.material.vertexShader.replace("#include <defaultnormal_vertex>", y), l.material.vertexShader = l.material.vertexShader.replace("#include <fog_vertex>", b), l.customDepthMaterial = new u.MeshDepthMaterial({}), l.customDepthMaterial.depthPacking = u.RGBADepthPacking, l.customDepthMaterial.type = "ShaderMaterial", l.customDepthMaterial.skinning = !0, l.customDepthMaterial.uniforms = u.UniformsUtils.merge([u.ShaderLib.depth.uniforms]), l.customDepthMaterial.vertexShader = _ + u.ShaderLib.depth.vertexShader, l.customDepthMaterial.vertexShader = l.customDepthMaterial.vertexShader.replace("#include <project_vertex>", w), l.customDepthMaterial.fragmentShader = u.ShaderLib.depth.fragmentShader, l.customDepthMaterial.transparent = !0, l.customDepthMaterial.blending = u.NoBlending, l.frustumCulled = !1, l.receiveShadow = !0, l.castShadow = !0, l.needsRenderReflection = !0, l.needsRenderDepth = !0, c.add(l), g = new u.AnimationMixer(l), (x = g.clipAction(l.geometry.animations[0], l)).setLoop(u.LoopRepeat), x.clampWhenFinished = !0, x.playScale = 1, x.weight = 1, x.play(), window.gui) {
-            var n = v.gui,
-            i = n.addFolder("va");
-            i.addColor(p.material, "color"),
-            i.add(p.material, "roughness", 0, 1, 1e-4),
-            i.add(p.material, "metalness", 0, 1, 1e-4),
-            i.open();
-            var r = n.addFolder("model");
-            r.addColor(l.material, "color"),
-            r.add(l.material, "roughness", 0, 1, 1e-4),
-            r.add(l.material, "metalness", 0, 1, 1e-4),
-            r.open()
+        var e = 1,
+        t = new u.SphereBufferGeometry(e, 36, 28),
+        snowTex = M(),
+        fogChunk = n(207).replace(/#define\sGLSLIFY\s./, ""),
+        mat = new u.MeshStandardMaterial({
+            color: 16711422,
+            map: snowTex,
+            bumpMap: snowTex,
+            bumpScale: .1,
+            roughness: .62,
+            metalness: 0,
+            emissive: i.isMobile ? 8947848 : 4871788,
+            emissiveIntensity: i.isMobile ? .62 : .32,
+            fog: !0
+        });
+        mat.onBeforeCompile = function(e) {
+            e.vertexShader = e.vertexShader.replace("#include <fog_vertex>", fogChunk)
+        },
+        r = new u.MeshDepthMaterial({
+            depthPacking: u.RGBADepthPacking
+        });
+        g = [];
+        for (var o = 0; o < s.INSTANCE_COUNT; o++) {
+            var mesh = new u.Mesh(t, mat);
+            mesh.customDepthMaterial = r,
+            mesh.frustumCulled = !1,
+            mesh.receiveShadow = !0,
+            mesh.castShadow = !0,
+            mesh.needsRenderDepth = !0,
+            mesh.needsRenderReflection = !0,
+            mesh.visible = !1,
+            c.add(mesh),
+            g.push(mesh)
         }
     },
     t.update = function(e) {
-        s.update(e),
-        g.update(e),
-        m.time = g.time + 1,
-        m.update(0, s.vertexAnimationBlendSides)
+        s.update(e);
+        var t = s.runners || [],
+        baseRadius = s.SNOWBALL_RADIUS || .315;
+        for (var i = 0; i < g.length; i++) {
+            var runner = t[i],
+            mesh = g[i];
+            if (!runner || !mesh) continue;
+            var radius = runner.radius || baseRadius;
+            mesh.visible = !!runner.visible,
+            mesh.visible && (mesh.scale.set(radius, radius, radius), mesh.position.set(runner.position.x, radius, runner.position.z), mesh.quaternion.set(runner.qx, runner.qy, runner.qz, runner.qw))
+        }
     };
     var c = t.container = null,
-    l = void 0,
-    d = void 0,
-    f = void 0,
-    h = void 0,
     v = void 0,
-    m = void 0,
-    p = void 0,
-    g = void 0,
-    x = void 0,
-    _ = void 0,
-    y = void 0,
-    w = void 0,
-    b = void 0
+    g = [];
+    function M() {
+        var e = document.createElement("canvas"),
+        t = e.getContext("2d"),
+        n, i, r, o;
+        e.width = e.height = 128,
+        n = t.createImageData(128, 128);
+        for (i = 0; i < n.data.length; i += 4) {
+            r = 226 + Math.random() * 26,
+            n.data[i] = r,
+            n.data[i + 1] = Math.min(255, r + 2),
+            n.data[i + 2] = Math.min(255, r + 6),
+            n.data[i + 3] = 255
+        }
+        t.putImageData(n, 0, 0);
+        for (o = 0; o < 28; o++) {
+            t.beginPath(),
+            t.fillStyle = "rgba(176,196,214," + (.16 + Math.random() * .2) + ")",
+            t.arc(Math.random() * 128, Math.random() * 128, 1.5 + Math.random() * 4, 0, 2 * Math.PI),
+            t.fill()
+        }
+        for (o = 0; o < 7; o++) {
+            t.beginPath(),
+            t.fillStyle = "rgba(148,168,188," + (.22 + Math.random() * .16) + ")",
+            t.ellipse(18 + o * 16, 24 + o * 11 % 80, 7 + o % 3, 4 + o % 2, o * .4, 0, 2 * Math.PI),
+            t.fill()
+        }
+        var a = new u.CanvasTexture(e);
+        return a.wrapS = a.wrapT = u.RepeatWrapping,
+        a.needsUpdate = !0,
+        a
+    }
 },
 function(e, t, n) {
     "use strict";
@@ -11959,11 +11943,18 @@ function(e, t, n) {
             r.side = 0,
             r.inTime = i / d * 2,
             r.visible = !1,
+            r.radius = C * (.94 + .12 * (i % 7) / 6),
+            r.qx = 0,
+            r.qy = 0,
+            r.qz = 0,
+            r.qw = 1,
             t.vertexAnimationBlendSides[i] = 0,
             c.push(r)
         }
+        t.runners = c
     },
     t.update = function(e) {
+        var reduced = isReducedMotion();
         for (var n = u.instancePositions,
         i = n.array,
         a = u.instanceRotations,
@@ -11972,22 +11963,23 @@ function(e, t, n) {
         b = 0,
         S = 0; w < d; w++) {
             var T = c[w];
-            T.visible = T.inTime < _,
-            T.visible && (T.rotation.y = Math.atan2( - T.direction.z, T.direction.x), T.position.add(m.copy(T.direction).multiplyScalar(h)), T.position.length() > l && y(T)),
+            reduced && T.position.z > 100 && y(T),
+            T.visible = reduced ? !0 : T.inTime < _,
+            T.visible && !reduced && (T.position.add(m.copy(T.direction).multiplyScalar(h)), rollSnowball(T, h), Math.sqrt(T.position.x * T.position.x + T.position.z * T.position.z) > l && y(T)),
             i[b + 0] = T.position.x,
-            i[b + 1] = T.position.y,
+            i[b + 1] = T.radius || C,
             i[b + 2] = T.position.z,
-            T.rotation.y += Math.PI / 2,
-            s[S + 0] = T.quaternion.x,
-            s[S + 1] = T.quaternion.y,
-            s[S + 2] = T.quaternion.z,
-            s[S + 3] = T.quaternion.w,
-            T.rotation.y -= Math.PI / 2,
+            s[S + 0] = T.qx,
+            s[S + 1] = T.qy,
+            s[S + 2] = T.qz,
+            s[S + 3] = T.qw,
             b += 3,
             S += 4
         }
         n.needsUpdate = !0,
-        a.needsUpdate = !0;
+        a.needsUpdate = !0,
+        publishSnowballs();
+        if (reduced) return;
         for (var M = 0; M < d; M++) {
             var P = c[M];
             if (P.visible) {
@@ -12026,6 +12018,7 @@ function(e, t, n) {
         _ += e
     };
     t.container = null;
+    t.SNOWBALL_RADIUS = i.isMobile ? .42 : .315;
     var u = t.attributes = {};
     t.vertexAnimationBlendSides = [];
     var c = [],
@@ -12033,19 +12026,64 @@ function(e, t, n) {
     d = t.INSTANCE_COUNT = i.isMac ? 16 : i.isMobile ? 14 : 24,
     f = 5,
     h = .07,
+    C = t.SNOWBALL_RADIUS,
     v = void 0,
     m = void 0,
     p = void 0,
     g = void 0,
     x = void 0,
     _ = 0;
+    function rollSnowball(e, t) {
+        var n = e.direction.z,
+        i = -e.direction.x,
+        r = Math.sqrt(n * n + i * i);
+        if (r < 1e-6) return;
+        n /= r,
+        i /= r;
+        var radius = e.radius || C,
+        o = t / radius * .5,
+        a = Math.sin(o),
+        s = Math.cos(o),
+        u = n * a,
+        c = 0,
+        l = i * a,
+        d = s,
+        f = e.qx,
+        h = e.qy,
+        v = e.qz,
+        m = e.qw;
+        e.qx = u * m + d * f + c * v - l * h,
+        e.qy = c * m + d * h + l * f - u * v,
+        e.qz = l * m + d * v + u * h - c * f,
+        e.qw = d * m - u * f - c * h - l * v
+    }
+    function isReducedMotion() {
+        return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    }
+    function publishSnowballs() {
+        var e = [];
+        for (var t = 0; t < c.length; t++) c[t].visible && e.push({
+            x: c[t].position.x,
+            z: c[t].position.z,
+            radius: c[t].radius,
+            qx: c[t].qx,
+            qy: c[t].qy,
+            qz: c[t].qz,
+            qw: c[t].qw
+        });
+        window.__contactSnowballs = e
+    }
     function y(e) {
         for (var t = Math.floor(2 * l * Math.PI / (1.5 * f)), n = [], i = 0; i < t; i++) n[i] = i;
         n = s(n);
         for (var r = !0; n.length;) {
             var o = n.pop() / t * Math.PI * 2,
             a = !1;
-            e.position.set(Math.cos(o) * l, 0, Math.sin(o) * l);
+            e.position.set(Math.cos(o) * l, 0, Math.sin(o) * l),
+            e.qx = 0,
+            e.qy = 0,
+            e.qz = 0,
+            e.qw = 1;
             var u = Math.PI + o + 90 * (Math.random() - .5) * Math.PI / 180;
             e.directionForce.set(0, 0, 0),
             e.direction.set(Math.cos(u), 0, Math.sin(u));
@@ -12063,7 +12101,11 @@ function(e, t, n) {
         }
         if (r) {
             var m = Math.random() * Math.PI * 2;
-            e.position.set(Math.cos(m) * l, 0, Math.sin(m) * l);
+            e.position.set(Math.cos(m) * l, 0, Math.sin(m) * l),
+            e.qx = 0,
+            e.qy = 0,
+            e.qz = 0,
+            e.qw = 1;
             var p = Math.PI + m + 30 * (Math.random() - .5) * Math.PI / 180;
             e.direction.set(Math.cos(p), 0, Math.sin(p))
         }
