@@ -1,5 +1,5 @@
 ﻿@font-face {
-  font-family: "GT-Sectra-Fine-Bold";
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 700;
   font-style: normal;
   src: url("/assets/fonts/GT-Sectra-Fine-Medium.eot");
@@ -10,7 +10,7 @@
 }
 
 @font-face {
-  font-family: "GT-Sectra-Fine";
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 400;
   font-style: normal;
   src: url("/assets/fonts/GT-Sectra-Fine-Book.eot");
@@ -21,7 +21,7 @@
 }
 
 @font-face {
-  font-family: "nb_akademie_medium";
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 700;
   font-style: normal;
   src: url("/assets/fonts/nb_akademie_medium-webfont.eot");
@@ -32,7 +32,7 @@
 }
 
 @font-face {
-  font-family: "nb_akademie_light";
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 400;
   font-style: normal;
   src: url("/assets/fonts/nb_akademie_light-webfont.eot");
@@ -44,15 +44,13 @@
 
 html,
 .font-default {
-  font-family: "nb_akademie_light", "Microsoft Yahei", "微软雅黑", STXihei,
-    "华文细黑", sans-serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 400;
   font-style: normal;
 }
 
 .font-bold {
-  font-family: "nb_akademie_medium", "Microsoft Yahei", "微软雅黑", STXihei,
-    "华文细黑", sans-serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 700;
   font-style: normal;
 }
@@ -60,36 +58,34 @@ html,
 .font-header,
 h1.hero-title,
 #menu {
-  font-family: "GT-Sectra-Fine", "Microsoft Yahei", "微软雅黑", STXihei,
-    "华文细黑", serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 400;
 }
 
 .font-header-bold {
-  font-family: "GT-Sectra-Fine-Bold", "Microsoft Yahei", "微软雅黑", STXihei,
-    "华文细黑", serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 700;
 }
 
 .font-english-default {
-  font-family: "nb_akademie_light", sans-serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 400;
   font-style: normal;
 }
 
 .font-english-bold {
-  font-family: "nb_akademie_medium", sans-serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 700;
   font-style: normal;
 }
 
 .font-english-header {
-  font-family: "GT-Sectra-Fine", serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 400;
 }
 
 .font-english-header-bold {
-  font-family: "GT-Sectra-Fine-Bold", serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 700;
 }
 
@@ -159,7 +155,7 @@ hr {
 }
 
 pre {
-  font-family: monospace, monospace;
+  font-family: "Caveat", "Long Cang", cursive;
   font-size: 1em;
 }
 
@@ -181,7 +177,7 @@ strong {
 code,
 kbd,
 samp {
-  font-family: monospace, monospace;
+  font-family: "Caveat", "Long Cang", cursive;
   font-size: 1em;
 }
 
@@ -214,7 +210,7 @@ input,
 optgroup,
 select,
 textarea {
-  font-family: inherit;
+  font-family: "Caveat", "Long Cang", cursive;
   font-size: 100%;
   line-height: 1.15;
   margin: 0;
@@ -2208,7 +2204,7 @@ html.is-cn .about-sec-desc {
 }
 
 @font-face {
-  font-family: "GT-Sectra-Fine-Bold";
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 700;
   font-style: normal;
   src: url("/assets/fonts/GT-Sectra-Fine-Medium.eot");
@@ -2219,7 +2215,7 @@ html.is-cn .about-sec-desc {
 }
 
 @font-face {
-  font-family: "GT-Sectra-Fine";
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 400;
   font-style: normal;
   src: url("/assets/fonts/GT-Sectra-Fine-Book.eot");
@@ -2230,7 +2226,7 @@ html.is-cn .about-sec-desc {
 }
 
 @font-face {
-  font-family: "nb_akademie_medium";
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 700;
   font-style: normal;
   src: url("/assets/fonts/nb_akademie_medium-webfont.eot");
@@ -2241,7 +2237,7 @@ html.is-cn .about-sec-desc {
 }
 
 @font-face {
-  font-family: "nb_akademie_light";
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 400;
   font-style: normal;
   src: url("/assets/fonts/nb_akademie_light-webfont.eot");
@@ -2253,15 +2249,13 @@ html.is-cn .about-sec-desc {
 
 html,
 .font-default {
-  font-family: "nb_akademie_light", "Microsoft Yahei", "微软雅黑", STXihei,
-    "华文细黑", sans-serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 400;
   font-style: normal;
 }
 
 .font-bold {
-  font-family: "nb_akademie_medium", "Microsoft Yahei", "微软雅黑", STXihei,
-    "华文细黑", sans-serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 700;
   font-style: normal;
 }
@@ -2269,36 +2263,34 @@ html,
 .font-header,
 h1.hero-title,
 #menu {
-  font-family: "GT-Sectra-Fine", "Microsoft Yahei", "微软雅黑", STXihei,
-    "华文细黑", serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 400;
 }
 
 .font-header-bold {
-  font-family: "GT-Sectra-Fine-Bold", "Microsoft Yahei", "微软雅黑", STXihei,
-    "华文细黑", serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 700;
 }
 
 .font-english-default {
-  font-family: "nb_akademie_light", sans-serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 400;
   font-style: normal;
 }
 
 .font-english-bold {
-  font-family: "nb_akademie_medium", sans-serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 700;
   font-style: normal;
 }
 
 .font-english-header {
-  font-family: "GT-Sectra-Fine", serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 400;
 }
 
 .font-english-header-bold {
-  font-family: "GT-Sectra-Fine-Bold", serif;
+  font-family: "Caveat", "Long Cang", cursive;
   font-weight: 700;
 }
 
@@ -2368,7 +2360,7 @@ hr {
 }
 
 pre {
-  font-family: monospace, monospace;
+  font-family: "Caveat", "Long Cang", cursive;
   font-size: 1em;
 }
 
@@ -2390,7 +2382,7 @@ strong {
 code,
 kbd,
 samp {
-  font-family: monospace, monospace;
+  font-family: "Caveat", "Long Cang", cursive;
   font-size: 1em;
 }
 
@@ -2423,7 +2415,7 @@ input,
 optgroup,
 select,
 textarea {
-  font-family: inherit;
+  font-family: "Caveat", "Long Cang", cursive;
   font-size: 100%;
   line-height: 1.15;
   margin: 0;
@@ -4419,7 +4411,7 @@ html.is-cn .about-sec-desc {
 
 .copyrightName {
   font-size: 20px;
-  font-family: "Times New Roman", Times, serif;
+  font-family: "Caveat", "Long Cang", cursive;
 }
 
 .copyright > a {
@@ -4441,7 +4433,7 @@ html.is-cn .about-sec-desc {
 
 #dynamic-date {
   font-size: 20px;
-  font-family: "Times New Roman", Times, serif;
+  font-family: "Caveat", "Long Cang", cursive;
 }
 
 #menu-canvas {
