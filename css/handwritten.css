@@ -1,0 +1,67 @@
+:root {
+  --hand: "Caveat", "Long Cang", cursive;
+}
+
+html,
+body,
+button,
+input,
+textarea,
+select,
+a,
+p,
+li,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+span,
+div,
+pre,
+code,
+kbd,
+samp,
+#header,
+#menu,
+.font-default,
+.font-bold,
+.font-header,
+.font-header-bold,
+.font-english-default,
+.font-english-bold,
+.font-english-header,
+.font-english-header-bold,
+.copyrightName,
+#dynamic-date {
+  font-family: var(--hand) !important;
+}
+
+h1.hero-title,
+#featured-title,
+#contact-title,
+.about-sec-title,
+.about-sec-subtitle,
+#header-logo,
+.header-menu-item a,
+.menu-menu-item a {
+  line-height: 1.25;
+}
+
+.hero-desc,
+.about-sec-desc,
+#featured-desc,
+#contact-desc,
+.contact-column,
+.contact-column-item,
+.featured-item-desc,
+.featured-item-client,
+#menu-menu {
+  line-height: 1.6;
+}
+
+.copyrightName,
+#dynamic-date {
+  line-height: 1.35;
+}
