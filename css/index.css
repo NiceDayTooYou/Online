@@ -4461,3 +4461,14 @@ html.is-cn .about-sec-desc {
   margin: 0;
   transform: translateY(-50%);
 }
+
+#menu {
+  visibility: hidden;
+}
+
+#menu-lang-selector {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12vh;
+}
