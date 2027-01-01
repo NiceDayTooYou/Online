@@ -1,24 +1,22 @@
 <!DOCTYPE html>
-<html class="no-js wf-loading is-en" lang="en">
+<html class="no-js wf-loading is-en" lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Li Yong</title>
     <link rel="icon" href="./assets/images/favicon.ico">
     <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/snowball.css">
     <script>
         var ua = (navigator.userAgent || navigator.vendor || window.opera).toLowerCase();
         document.documentElement.className += /(iPad|iPhone|Android)/i.test(ua) ? ' is-mobile' : ' is-desktop';
         document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
-        if ((navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i))) {
-            window.location.href = "https://online.199681.xyz";
-        }
     </script>
     <script defer src="./js/TweenLite.js"></script>
     <script defer src="./js/three.r112.js"></script>
     <script defer src="./js/index.js"></script>
-    <!--统计-->
-    <script async defer data-website-id="9efec8f4-5a25-4abf-9ced-ed35b9f015ef" src="https://umami.is/"></script>
+    <script defer src="./js/snowball.js"></script>
 </head>
 
 <body>
@@ -44,6 +42,21 @@
         </div>
         <div id="header-menu-btn"></div>
     </header>
+    <!-- 窄屏菜单：补回 JS/CSS 已依赖的节点，避免 ≤1280px 时空引用崩溃 -->
+    <div id="menu">
+        <canvas id="menu-canvas"></canvas>
+        <div id="menu-content">
+            <ul id="menu-menu" class="nav">
+                <li class="menu-menu-item">
+                    <a target="_blank" href="https://home.199681.xyz">Serendipity</a>
+                </li>
+                <li class="menu-menu-item">
+                    <a target="_blank" href="https://past.199681.xyz">个人页面</a>
+                </li>
+            </ul>
+            <div id="menu-lang-selector"></div>
+        </div>
+    </div>
     <!-- 画布 -->
     <canvas id="canvas"></canvas>
     <!-- 主体 -->
@@ -276,6 +289,8 @@
     </div>
     <!-- 鼠标追踪 -->
     <div id="cursor-follow" class="font-bold"></div>
+    <!-- 首页底部滚雪球 -->
+    <canvas id="snowball-stage" aria-hidden="true"></canvas>
 </body>
 
 </html>

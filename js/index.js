@@ -669,7 +669,7 @@ function(e, t, n) {
             return ! 1
         };
         var e = t.inputTarget;
-        t.hasTouch ? (e.addEventListener("touchstart", M, !0), e.addEventListener("touchmove", P, !0), l.addEventListener("touchend", R, !0), e.addEventListener("mousedown", M, !0), e.addEventListener("mousemove", P, !0), l.addEventListener("mouseup", R, !0), e.addEventListener("mousewheel", T, !0), e.addEventListener("DOMMouseScroll", T, !0)) : f ? (e.addEventListener("mousedown", M, !0), e.addEventListener("mousemove", P, !0), l.addEventListener("mouseup", R, !0), e.addEventListener("mousewheel", T, !0), e.addEventListener("DOMMouseScroll", T, !0)) : (e.attachEvent("onmousedown", M), e.attachEvent("onmousemove", P), l.attachEvent("onmouseup", R), e.attachEvent("onmousewheel", T));
+        t.hasTouch ? (e.addEventListener("touchstart", M, !0), e.addEventListener("touchmove", P, !0), l.addEventListener("touchend", R, !0), e.addEventListener("mousedown", M, !0), e.addEventListener("mousemove", P, !0), l.addEventListener("mouseup", R, !0), bindWheel()) : f ? (e.addEventListener("mousedown", M, !0), e.addEventListener("mousemove", P, !0), l.addEventListener("mouseup", R, !0), bindWheel()) : (e.attachEvent("onmousedown", M), e.attachEvent("onmousemove", P), l.attachEvent("onmouseup", R), e.attachEvent("onmousewheel", T));
         t.onDowned.add(F, t, 1024),
         t.onMoved.add(z, t, 1024),
         t.onUped.add(E, t, 1024),
@@ -758,12 +758,25 @@ function(e, t, n) {
     w = -1,
     b = 0,
     S = t.elems;
+    function bindWheel() {
+        var n = t.inputTarget,
+        i = {
+            capture: !0,
+            passive: !1
+        };
+        "onwheel" in u ? n.addEventListener("wheel", T, i) : (n.addEventListener("mousewheel", T, i), n.addEventListener("DOMMouseScroll", T, i))
+    }
     function T(e) {
         var n = +new Date;
-        if (! (n - b < 35)) {
+        if (e = e || u.event, "wheel" === e.type && e.preventDefault && e.cancelable && e.preventDefault(), ! (n - b < 35)) {
             b = n;
-            var i, r = (e = e || u.event).wheelDelta;
-            r ? r /= 120 : r = -e.detail / 3,
+            var i, r;
+            if ("wheel" === e.type || null != e.deltaY && null == e.wheelDelta) {
+                var d = e.deltaY || 0;
+                1 === e.deltaMode ? d *= 16 : 2 === e.deltaMode && (d *= u.innerHeight || 800),
+                r = -d / 100
+            } else r = e.wheelDelta,
+            r ? r /= 120 : r = -e.detail / 3;
             r = s.clamp(r, -3, 3);
             for (var o = t.currentBubbleHistory,
             a = o.length; a--;)(i = o[a])[v + "wheel"] && i[v + "wheel"].call(i, r, e)
@@ -2010,20 +2023,20 @@ function(e, t, n) {
     s = n(8);
     t.init = x,
     t.resize = function(e, t) {
-        f || e <= 1280 && (x(), c.width = e, c.height = t, v = -1, d = i.distanceTo(e - p, t - g) + 1)
+        f || e <= 1280 && (x(), c && (c.width = e, c.height = t), v = -1, d = i.distanceTo(e - p, t - g) + 1)
     },
     t.update = function(e) {
         if (f) {
             var n = t.ratio;
             if (v !== n) {
-                u.style.visibility = n ? "visible": "hidden",
-                l.clearRect(0, 0, r.width, r.fullHeight),
+                u && u.style && (u.style.visibility = n ? "visible": "hidden"),
+                l && c && (l.clearRect(0, 0, r.width, r.fullHeight),
                 l.fillStyle = "#fff",
                 l.beginPath(),
                 l.arc(r.width - p, g, d * n, 0, 2 * Math.PI),
                 l.closePath(),
-                l.fill();
-                for (var o = 1 / (m.length - 1), a = 0, s = m.length; a < s; a++) m[a].opacity = i.cUnMix(.25 + .35 * a * o, .65 + .35 * a * o, n);
+                l.fill());
+                for (var o = m.length > 1 ? 1 / (m.length - 1) : 1, a = 0, s = m.length; a < s; a++) m[a] && (m[a].opacity = i.cUnMix(.25 + .35 * a * o, .65 + .35 * a * o, n));
                 v = n
             }
         }
@@ -2048,9 +2061,13 @@ function(e, t, n) {
         u = document.getElementById("menu"),
         document.getElementById("menu-content"),
         c = document.getElementById("menu-canvas");
-        // for (var e = u.querySelectorAll(".menu-menu-item"), t = 0, n = e.length; t < n; t++) m[t] = e[t].style;
-        m.push(document.getElementById("menu-lang-selector").style),
-        l = c.getContext("2d"),
+        m.length = 0;
+        if (u) {
+            for (var e = u.querySelectorAll(".menu-menu-item"), t = 0, n = e.length; t < n; t++) m[t] = e[t].style
+        }
+        var lang = document.getElementById("menu-lang-selector");
+        lang && lang.style && m.push(lang.style),
+        l = c && c.getContext ? c.getContext("2d") : null,
         a.onHideStarted.add(y),
         f = !0
     }
@@ -11723,7 +11740,7 @@ function(e, t, n) {
                 })
             }
         });
-        var a = r.assetPath + "images/" + (i.isMobile ? "low/": "high/");
+        var a = r.assetPath + "images/high/";
         d = o.loader.add(a + "cloth_pos.png").content,
         f = o.loader.add(a + "cloth_norm.png").content,
         o.loader.add(a + "cloth.json", {
